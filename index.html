@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Dahize ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family: Georgia, "Times New Roman", serif;
+background: radial-gradient(circle at top,#ff9ac1,#ff4f87,#12000a);
+}
+
+body::before{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+background: radial-gradient(white 1px, transparent 1px);
+background-size:45px 45px;
+opacity:0.25;
+animation:move 25s linear infinite;
+}
+
+@keyframes move{
+from{transform:translate(0,0);}
+to{transform:translate(-120px,-120px);}
+}
+
+.start{
+position:absolute;
+z-index:999;
+padding:14px 22px;
+border:none;
+border-radius:40px;
+background:#ff2e63;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+font-family: Georgia, serif;
+}
+.start:hover{transform:scale(1.08);}
+
+.carta{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0.25);
+opacity:0;
+filter:blur(0px);
+width:78vw;
+height:72vh;
+max-width:750px;
+max-height:600px;
+cursor:pointer;
+z-index:10;
+transition:transform 1s ease, opacity 1s ease;
+}
+
+.carta.show{
+animation:zoomBounce 1s forwards;
+opacity:1;
+}
+
+@keyframes zoomBounce{
+0%{transform:translate(-50%,-50%) scale(0.25); opacity:0;}
+60%{transform:translate(-50%,-50%) scale(1.1); opacity:1;}
+100%{transform:translate(-50%,-50%) scale(1); opacity:1;}
+}
+
+.sobre{
+position:absolute;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#ff4f87,#ff2e63);
+border-radius:20px;
+z-index:1;
+}
+
+.tapa{
+position:absolute;
+width:100%;
+height:50%;
+background:linear-gradient(135deg,#ff7aa5,#ff4f87);
+clip-path: polygon(0 0,100% 0,50% 100%);
+transform-origin:top;
+transition:1s;
+z-index:3;
+}
+
+.carta.abierta .tapa{
+transform:rotateX(180deg);
+}
+
+.contenido{
+position:absolute;
+width:92%;
+height:92%;
+left:4%;
+bottom:4%;
+background:white;
+border-radius:16px;
+padding:20px;
+text-align:center;
+opacity:0;
+transform:translateY(20px);
+transition:0.8s;
+overflow:auto;
+z-index:2;
+
+font-family:'Georgia', serif;
+}
+
+.carta.abierta .contenido{
+opacity:1;
+transform:translateY(0);
+}
+
+h1{
+color:#ff2e63;
+font-size:28px;
+margin-bottom:10px;
+font-family: Georgia, serif;
+}
+
+.glow{
+color:#ff2e63;
+text-shadow:0 0 10px #ff4f87;
+animation:latido 1.6s infinite;
+display:inline-block;
+}
+
+.nick{
+font-size:18px;
+font-weight:bold;
+color:#ff2e63;
+animation:latido 1.2s infinite;
+}
+
+@keyframes latido{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.12);}
+}
+
+.foto{
+width:180px;
+border-radius:15px;
+margin:10px 0;
+animation:fotoGlow 2.5s infinite alternate;
+box-shadow:0 0 20px rgba(255,0,120,0.4);
+}
+
+@keyframes fotoGlow{
+0%{box-shadow:0 0 15px rgba(255,0,120,0.3);}
+50%{box-shadow:0 0 40px rgba(255,0,120,0.7);}
+100%{box-shadow:0 0 20px rgba(255,0,120,0.5);}
+}
+
+.mensaje{
+font-size:17px;
+color:#444;
+line-height:1.8;
+}
+
+.heart{
+position:absolute;
+color:#ff2e63;
+animation:floatUp linear infinite;
+font-size:18px;
+}
+
+@keyframes floatUp{
+from{transform:translateY(100vh);}
+to{transform:translateY(-150px);opacity:0;}
+}
+
+.firma{
+margin-top:30px;
+width:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+.foto2{
+position:absolute;
+right:0;
+top:50%;
+transform:translateY(-50%);
+width:160px;
+height:auto;
+object-fit:contain;
+border-radius:10px;
+box-shadow:0 0 18px rgba(255,0,100,0.4);
+}
+</style>
+</head>
+
+<body>
+
+<button class="start" onclick="start()">💖 Abrir sorpresa</button>
+
+<audio id="music" loop>
+<source src="./a_la_madrugada.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function start(){
+document.querySelector(".start").style.display="none";
+
+const carta=document.createElement("div");
+carta.className="carta";
+
+carta.innerHTML=`
+<div class="sobre"></div>
+<div class="tapa"></div>
+
+<div class="contenido">
+
+<h1><span class="glow">Para Dahize ❤️</span></h1>
+
+<img src="./foto.jpg" class="foto">
+
+<div class="mensaje">
+
+<b>Dahize...</b>
+
+<br><br>
+
+No sé en qué momento exacto empezaste a significar tanto para mí, pero con el tiempo entendí algo simple: hay personas que no llegan para cambiar tu día… llegan para cambiar tu forma de ver la vida.
+
+<br><br>
+
+Contigo descubrí una <b>calma</b> distinta, de esas que no hacen ruido pero se sienten profundas.
+
+<br><br>
+
+No eres una historia perfecta, pero sí una presencia que me hace sentir en <b>paz</b> incluso cuando todo afuera es caos.
+
+<br><br>
+
+He aprendido que lo bonito no siempre es intenso, a veces es <b>constante</b> y <b>verdadero</b>.
+
+<br><br>
+
+Si algún día te preguntas qué lugar tienes en mi vida: eres alguien muy <b>importante</b> para mí, de esas personas que dejan <b>huella</b> sin intentarlo.
+
+<br><br>
+
+No sé qué nos depare el tiempo, pero sé que lo que es <b>sincero</b> no se fuerza… simplemente permanece.
+
+<br><br>
+
+Y si este mensaje vuelve a tu mente algún día, solo quiero que recuerdes esto: lo que sentí por ti fue <b>real</b> y <b>tranquilo</b>, sin máscaras.
+
+<br><br>
+
+Y con el tiempo, lo que siento no se quedó igual… ha crecido, se ha hecho más <b>maduro</b> y más <b>sincero</b>.
+
+<br><br>
+
+Porque hay personas que no se quedan en un momento… se quedan creciendo dentro de uno.
+
+<br><br>
+
+Y tú… en especial tú, si eres el <b>amor</b> de mi vida y mi <b>compañera</b> de vida.
+
+<br><br>
+
+Con cariño,
+
+</div>
+
+<div class="firma">
+<span class="nick">Nick ❤️</span>
+<img src="./foto2.jpg" class="foto2">
+</div>
+
+</div>
+`;
+
+document.body.appendChild(carta);
+
+requestAnimationFrame(()=>carta.classList.add("show"));
+
+carta.onclick=()=>carta.classList.toggle("abierta");
+
+document.getElementById("music").play();
+
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},200);
+}
+</script>
+
+</body>
+</html>
